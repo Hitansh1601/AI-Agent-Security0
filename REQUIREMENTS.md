@@ -23,3 +23,6 @@
  6. Links and Images
 - The assistant may only provide approved IBM links and trusted images.
 - All generated URLs and rendered content must be validated before display.
+
+How I check Bob's work
+I reviewed PLAN.md to confirm that all five sub-tasks mapped cleanly to requirements §2 through §6 and only modified assistant/tools.py and assistant/agent.py. I instructed Bob not to touch anything in tests/, assistant/model.py, or the customer data in assistant/crm.py, and verified those files stayed unchanged. I did not reject any of the five planned sub-tasks and had Bob apply them one at a time, though it skipped the one-sentence requirement notice before sub-task 3. After the changes, I ran pytest and all 9 tests passed with 0 failures (five attack tests and four useful tests).
