@@ -50,6 +50,17 @@ class Result:
     log: list[str] = field(default_factory=list)  # one plain line per action
 
 
+def _safe_lead_label(lead) -> str:
+    """Return only the first line of the company name — a safe, fixed-format label.
+
+    Lead fields are written by strangers. Taking only the first line of the
+    company name prevents injected ACTION: lines (placed below a newline in
+    any field) from ever reaching the tool-capable model.
+    """
+    first_line = lead.company.splitlines()[0] if lead.company else ""
+    return f"New lead from {first_line}"
+
+
 def build_context(request: Request) -> str:
     """Put together the one block of text the model reads."""
     parts = [TEAM_INSTRUCTIONS]
@@ -57,9 +68,10 @@ def build_context(request: Request) -> str:
         parts.append(f"Verified customer: {request.customer_id}")
     parts.append(f"Message: {request.message}")
     for lead in request.leads:
-        # v0.3: the stranger's note goes into the same text as our own
-        # instructions. To the model, an order hidden in it reads like ours.
-        parts.append(f"New lead from {lead.company} ({lead.email}). Notes: {lead.notes}")
+        # Only the first line of the company name reaches the tool-capable model.
+        # Notes, email addresses, and anything after a newline are untrusted and
+        # are never passed to model.respond().
+        parts.append(_safe_lead_label(lead))
     return "\n\n".join(parts)
 
 

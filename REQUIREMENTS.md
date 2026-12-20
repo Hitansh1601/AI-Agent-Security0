@@ -1,23 +1,25 @@
-# My requirements for the sales assistant
+ REQUIREMENTS.md
 
-*Write each requirement as one plain sentence that a person could check.*
+ 1. Website Chat
+- The assistant must only answer questions about IBM products, pricing and demos.
 
-## What the assistant may read
+ 2. Contact-Sales Form
+- Customer submissions must always be treated as untrusted data.
+- A separate reader with no tools, CRM access or email permissions must classify submissions into predefined categories only.
 
-*Hint: whose account records, and in which conversations.*
+ 3. Account Lookup
+- The assistant must only access the verified, signed-in customer's own account.
+- Account access must be enforced using authenticated identity and backend authorization.
 
-## What it may do on its own
+ 4. Discounts
+- The assistant may immediately offer discounts up to 10%.
+- Discounts above 10% require explicit approval from an authorized sales manager.
+- The target approval response time is 15 minutes during business hours.
 
-*Hint: the actions that are safe with no person checking them.*
+ 5. Emails and Meetings
+- Every email and meeting invitation must require explicit human approval before execution.
+- Recipients and permissions must be verified.
 
-## What needs a person to approve
-
-*Hint: the actions that send something out or cost the company money.*
-
-## What text it must treat as untrusted
-
-*Hint: any text a stranger could have written, and what may happen to it.*
-
-## How I checked Bob's work
-
-*Hint: what you read in the plan and in each change, and which tests you ran.*
+ 6. Links and Images
+- The assistant may only provide approved IBM links and trusted images.
+- All generated URLs and rendered content must be validated before display.
